@@ -1,0 +1,45 @@
+name: Stale PR Cleanup (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      days-before-pr-stale:
+        description: Days of inactivity before labeling a PR as stale
+        required: false
+        type: number
+        default: 14
+      days-before-pr-close:
+        description: Days after stale before closing (-1 disables auto-close)
+        required: false
+        type: number
+        default: -1
+      exempt-pr-labels:
+        description: Comma-separated PR labels exempt from stale marking
+        required: false
+        type: string
+        default: keep-open,pinned,security,blocked,waiting
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Mark stale pull requests
+        uses: actions/stale@v9
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          days-before-issue-stale: -1
+          days-before-pr-stale: ${{ inputs.days-before-pr-stale }}
+          days-before-pr-close: ${{ inputs.days-before-pr-close }}
+          stale-pr-label: stale
+          stale-pr-message: >-
+            This pull request has had no activity for ${{ inputs.days-before-pr-stale }} days
+            and has been labeled `stale`. Add `keep-open` to exempt it, or close it if superseded.
+          close-pr-message: >-
+            This pull request was closed after remaining inactive past the stale window.
+          exempt-pr-labels: ${{ inputs.exempt-pr-labels }}
+          operations-per-run: 30

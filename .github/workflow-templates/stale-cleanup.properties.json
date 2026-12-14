@@ -1,0 +1,8 @@
+{
+  "name": "Stale PR Cleanup",
+  "description": "Labels inactive pull requests as stale using actions/stale@v9 without auto-closing unapproved work.",
+  "iconName": "octicon git-pull-request",
+  "categories": [
+    "Automation"
+  ]
+}
