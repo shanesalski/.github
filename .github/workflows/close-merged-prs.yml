@@ -1,0 +1,45 @@
+name: Close Already-Merged PRs (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      base-branch:
+        description: Base branch to check against
+        required: false
+        type: string
+        default: main
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  close-merged:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Close PRs whose head commit is already in base branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ inputs.base-branch }}
+        run: |
+          set -euo pipefail
+          prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$BASE" --state open --limit 100 --json number,headRefName,headRefOid,labels)"
+          printf '%s\n' "$prs" | python3 -c '
+          import json, os, subprocess, sys
+          repo = os.environ["GITHUB_REPOSITORY"]
+          base = os.environ["BASE"]
+          for pr in json.load(sys.stdin):
+              num = str(pr["number"])
+              sha = pr.get("headRefOid", "")
+              labels = {lbl["name"] for lbl in pr.get("labels", [])}
+              if not sha or "keep-open" in labels:
+                  continue
+              cmp = json.loads(subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/compare/{base}...{sha}"], text=True
+              ))
+              if cmp.get("ahead_by") == 0 and cmp.get("status") in ("identical", "behind"):
+                  msg = f"Closing automatically: commit `{sha[:8]}` is already in `{base}` (`{cmp.get(\"status\")}`)."
+                  subprocess.check_call(["gh", "pr", "close", num, "--repo", repo, "--comment", msg])
+                  print(f"Closed PR #{num} ({sha[:8]})")
+          '

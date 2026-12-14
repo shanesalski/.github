@@ -10,6 +10,8 @@ Central hub for reusable GitHub Actions workflows and starter templates across `
   - Exempts `keep-open`, `pinned`, `security`, `blocked`, and `waiting` labels.
 - **`.github/workflows/auto-pr-on-push.yml`** — Reusable `workflow_call` that opens a PR on GitHub when an `agent/*` branch is pushed (so sandboxed agents only need `git push`, not local `gh`).
   - Skips `main`, `master`, `staging`, `sync/*`, and `backup/*`.
+- **`.github/workflows/actionlint.yml`** — Reusable `workflow_call` running checksum-verified `actionlint` `v1.7.12` on `.github/workflows/**`.
+- **`.github/workflows/close-merged-prs.yml`** — Reusable `workflow_call` that closes open PRs whose head commit is already in `main` (skipping `keep-open`).
 - **`.github/workflow-templates/`** — Starter templates (`stale-cleanup`, `auto-pr-on-push`) that show up under **Actions -> New workflow** in GitHub for any repo under `shanesalski`.
 
 ## Publish to GitHub (one-time, from your Terminal)
