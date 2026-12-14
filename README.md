@@ -8,7 +8,9 @@ Central hub for reusable GitHub Actions workflows and starter templates across `
   - Labels PRs `stale` after 14 days of inactivity.
   - Defaults `days-before-pr-close: -1` (label-only) to honor `Slip/docs/worktree-cleanup-checklist.md` (closing PRs requires owner approval).
   - Exempts `keep-open`, `pinned`, `security`, `blocked`, and `waiting` labels.
-- **`.github/workflow-templates/stale-cleanup.{yml,properties.json}`** — Shows up under **Actions -> New workflow** in GitHub for any repo under `shanesalski`.
+- **`.github/workflows/auto-pr-on-push.yml`** — Reusable `workflow_call` that opens a PR on GitHub when an `agent/*` branch is pushed (so sandboxed agents only need `git push`, not local `gh`).
+  - Skips `main`, `master`, `staging`, `sync/*`, and `backup/*`.
+- **`.github/workflow-templates/`** — Starter templates (`stale-cleanup`, `auto-pr-on-push`) that show up under **Actions -> New workflow** in GitHub for any repo under `shanesalski`.
 
 ## Publish to GitHub (one-time, from your Terminal)
 

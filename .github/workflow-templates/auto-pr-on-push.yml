@@ -1,0 +1,17 @@
+name: Auto-Open PR on Push
+
+on:
+  push:
+    branches:
+      - 'agent/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  auto-pr:
+    uses: shanesalski/.github/.github/workflows/auto-pr-on-push.yml@main
+    with:
+      base-branch: main
+      auto-merge: false

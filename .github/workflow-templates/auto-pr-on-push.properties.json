@@ -1,0 +1,8 @@
+{
+  "name": "Auto-Open PR on Push",
+  "description": "Automatically opens a pull request when an agent/* branch is pushed, without needing local gh CLI.",
+  "iconName": "octicon git-pull-request",
+  "categories": [
+    "Automation"
+  ]
+}
